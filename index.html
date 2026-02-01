@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Shreya 👋</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e8,#fff1f7);
+  font-family: system-ui, sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  width:90%;
+  max-width:360px;
+  padding:26px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 18px 40px rgba(0,0,0,0.15);
+  z-index:2;
+}
+
+h2{
+  line-height:1.4;
+}
+
+p{
+  color:#666;
+  font-size:14px;
+}
+
+button{
+  width:130px;
+  padding:12px;
+  font-size:16px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d88;
+  color:white;
+}
+
+#no{
+  background:#eee;
+  position:absolute;
+}
+
+.float{
+  position:absolute;
+  font-size:22px;
+  animation:floatUp 4s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Hey Shreya 👋<br>
+  Wanna go eat momos? 🥟</h2>
+
+  <p id="counter">Tap YES 3 times 😄</p>
+
+  <button id="yes" onclick="yesClick()">YES 🙂</button>
+  <button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">NO 🙈</button>
+</div>
+
+<audio id="sound">
+  <source src="https://www.soundjay.com/buttons/sounds/button-09.mp3">
+</audio>
+
+<script>
+let taps = 0;
+
+function moveNo(){
+  const no = document.getElementById("no");
+  no.style.top = Math.random()*70 + "vh";
+  no.style.left = Math.random()*70 + "vw";
+}
+
+function yesClick(){
+  document.getElementById("sound").play();
+  taps++;
+  document.getElementById("counter").innerText =
+    "YES taps: " + taps + " / 3";
+
+  floatEmoji();
+
+  if(taps >= 3){
+    finalScreen();
+  }
+}
+
+function floatEmoji(){
+  for(let i=0;i<6;i++){
+    const e = document.createElement("div");
+    e.className = "float";
+    e.innerText = Math.random() > 0.5 ? "🥟" : "💛";
+    e.style.left = Math.random()*100 + "vw";
+    e.style.animationDuration = (2 + Math.random()*3) + "s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),4000);
+  }
+}
+
+function finalScreen(){
+  document.body.innerHTML = `
+    <h1 style="text-align:center; line-height:1.6;">
+      Hey Shreya 🥟🙂<br><br>
+      This was just a tiny fun thing<br>
+      I made while learning 😄<br><br>
+      But if someday you feel like<br>
+      having momos in Darbhanga 🍽️<br>
+      I’d be happy to join.<br><br>
+      Totally up to you 🌼
+    </h1>`;
+}
+</script>
+
+</body>
+</html>
